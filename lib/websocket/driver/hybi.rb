@@ -1,4 +1,4 @@
-# frozen_string_literal: false
+# frozen_string_literal: true
 
 module WebSocket
   class Driver
@@ -213,7 +213,7 @@ module WebSocket
       def send_frame(frame)
         length = frame.length
         values = []
-        format = 'C2'
+        format = +'C2'
         masked = frame.masked ? MASK : 0
 
         values[0] = (frame.final ? FIN : 0) |
