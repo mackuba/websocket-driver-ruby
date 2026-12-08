@@ -37,6 +37,9 @@ module WebSocket
       MESSAGE_OPCODES = OPCODES.values_at(:continuation, :text, :binary)
       OPENING_OPCODES = OPCODES.values_at(:text, :binary)
 
+      HAS_UNPACK1 = String.method_defined?(:unpack1)
+      private_constant :HAS_UNPACK1
+
       ERRORS = {
         :normal_closure       => 1000,
         :going_away           => 1001,
@@ -339,7 +342,8 @@ module WebSocket
       end
 
       def parse_extended_length(buffer)
-        @frame.length = buffer.unpack(PACK_FORMATS[buffer.bytesize]).first
+        format = PACK_FORMATS[buffer.bytesize]
+        @frame.length = HAS_UNPACK1 ? buffer.unpack1(format) : buffer.unpack(format).first
         @stage = @frame.masked ? 3 : 4
 
         unless MESSAGE_OPCODES.include?(@frame.opcode) or @frame.length <= 125
