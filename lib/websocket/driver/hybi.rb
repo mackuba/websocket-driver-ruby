@@ -291,14 +291,12 @@ module WebSocket
       end
 
       def parse_opcode(octet)
-        rsvs = [RSV1, RSV2, RSV3].map { |rsv| (octet & rsv) == rsv }
-
         @frame = Frame.new
 
         @frame.final  = (octet & FIN) == FIN
-        @frame.rsv1   = rsvs[0]
-        @frame.rsv2   = rsvs[1]
-        @frame.rsv3   = rsvs[2]
+        @frame.rsv1   = (octet & RSV1) == RSV1
+        @frame.rsv2   = (octet & RSV2) == RSV2
+        @frame.rsv3   = (octet & RSV3) == RSV3
         @frame.opcode = (octet & OPCODE)
 
         @stage = 1
