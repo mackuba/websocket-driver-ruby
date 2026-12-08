@@ -378,8 +378,7 @@ module WebSocket
             @message << frame
 
           when OPCODES[:text], OPCODES[:binary] then
-            @message = Message.new
-            @message << frame
+            @message = Message.new(frame)
 
           when OPCODES[:close] then
             code, reason = payload.unpack('S>a*') if bytesize >= 2
