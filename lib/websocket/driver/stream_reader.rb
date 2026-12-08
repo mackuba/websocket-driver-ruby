@@ -21,6 +21,16 @@ module WebSocket
         @buffer << chunk.force_encoding(Encoding::BINARY)
       end
 
+      def read_byte
+        byte = @buffer.getbyte(@offset)
+        return nil if byte.nil?
+
+        @offset += 1
+        prune if @offset > MINIMUM_AUTOMATIC_PRUNE_OFFSET
+
+        byte
+      end
+
       # Read bytes from the data:
       def read(length)
         return nil if (@offset + length) > @buffer.bytesize

@@ -112,12 +112,12 @@ module WebSocket
         while buffer
           case @stage
             when 0 then
-              buffer = @reader.read(1)
-              parse_opcode(buffer.getbyte(0)) if buffer
+              buffer = @reader.read_byte
+              parse_opcode(buffer) if buffer
 
             when 1 then
-              buffer = @reader.read(1)
-              parse_length(buffer.getbyte(0)) if buffer
+              buffer = @reader.read_byte
+              parse_length(buffer) if buffer
 
             when 2 then
               buffer = @reader.read(@frame.length_bytes)
