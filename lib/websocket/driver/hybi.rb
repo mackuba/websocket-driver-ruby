@@ -311,7 +311,7 @@ module WebSocket
               ", reserved3 = #{ @frame.rsv3 ? 1 : 0 }")
         end
 
-        unless OPCODES.values.include?(@frame.opcode)
+        unless OPCODE_CODES.include?(@frame.opcode)
           return fail(:protocol_error, "Unrecognized frame opcode: #{ @frame.opcode }")
         end
 
